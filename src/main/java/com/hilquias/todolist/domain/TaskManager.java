@@ -1,6 +1,10 @@
 package main.java.com.hilquias.todolist.domain;
 
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class TaskManager {
@@ -54,6 +58,31 @@ public class TaskManager {
         } else {
             t.completed();
             System.out.println("Tarefa conluída: " + t.getDescription());
+        }
+    }
+
+    public void archiveTask() {
+        List<Task> complete = tasks.stream().filter(Task::isComplete).toList();
+
+        if (complete.isEmpty()) {
+            System.out.println("Não há tarefas concluidas");
+        }
+
+        System.out.print("Você deseja arquivar as tarefas concluídas em um txt?[S/N]: ");
+        String res = scanner.nextLine().trim();
+
+        if (!res.equalsIgnoreCase("s")) {
+            return;
+        } else  {
+            File file = new File("tarefas-concluidas.txt");
+            try(FileWriter fw = new FileWriter(file, true)) {
+                for (Task t : complete) {
+                    fw.write("- "+ t.getDescription() + System.lineSeparator());
+                    System.out.println("Feito com sucesso! Termine o programa para ver o arquivo ");
+                }
+            } catch (IOException e) {
+                System.out.println("Erro ao salvar o arqivo: " + e.getMessage());
+            }
         }
     }
 

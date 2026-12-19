@@ -12,7 +12,7 @@ public class Main {
         while(true) {
             taskManager.display();
             System.out.println("| 1 - ADICIONAR TAREFA NA LISTA | " + "2 - EXCLUIR ALGUMA TAREFA | " +
-                    "3 - CONCLUIR TAREFA | " +
+                    "3 - CONCLUIR TAREFA | " + "4 - ARQUIVAR TAREFAS CONLCUIDAS | " +
                     "0 - SAIR |");
             System.out.print("Escolha uma das opções: ");
 
@@ -25,6 +25,7 @@ public class Main {
                 case 1 -> taskManager.add();
                 case 2 -> taskManager.remove();
                 case 3 -> taskManager.complete();
+                case 4 -> taskManager.archiveTask();
                 default -> System.out.println("Opção inválida.");
 
 
